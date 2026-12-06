@@ -11,13 +11,13 @@ from discord.ext import commands
 from ..errors import BotMissingCog, InvalidPlayerName
 from .client import FortniteAPI
 from .errors import NotFound
-from .models import User, is_account_id
+from .models import Player, is_account_id
 
 if TYPE_CHECKING:
     from redbot.core.bot import Red
 
 
-class PlayerTransformer(app_commands.Transformer, commands.Converter[User]):
+class PlayerTransformer(app_commands.Transformer, commands.Converter[Player]):
     async def autocomplete(
         self, interaction: discord.Interaction, current: str | int | float
     ) -> list[app_commands.Choice[str | int | float]]:
@@ -43,14 +43,14 @@ class PlayerTransformer(app_commands.Transformer, commands.Converter[User]):
 
         return [app_commands.Choice(name=current, value=current)]
 
-    async def transform(self, interaction: discord.Interaction, value: str) -> User:
+    async def transform(self, interaction: discord.Interaction, value: str) -> Player:
         return await self._resolve(interaction.client, value)
 
     async def convert(
         self,
         ctx: commands.Context[commands.Bot | commands.AutoShardedBot],
         argument: str,
-    ) -> User:
+    ) -> Player:
         return await self._resolve(ctx.bot, argument)
 
     @staticmethod
@@ -59,7 +59,7 @@ class PlayerTransformer(app_commands.Transformer, commands.Converter[User]):
         return client if isinstance(client, FortniteAPI) else None
 
     @classmethod
-    async def _resolve(cls, bot: discord.Client, value: str) -> User:
+    async def _resolve(cls, bot: discord.Client, value: str) -> Player:
         client = cls._get_client(bot)
         if client is None:
             raise BotMissingCog(["Epic"])
@@ -75,7 +75,7 @@ class PlayerTransformer(app_commands.Transformer, commands.Converter[User]):
 
     @staticmethod
     def fmt_options(
-        current: str, players: list[User]
+        current: str, players: list[Player]
     ) -> list[app_commands.Choice[str | int | float]]:
         options: list[app_commands.Choice[str | int | float]] = []
         player_ids: set[str] = set()

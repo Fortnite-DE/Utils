@@ -21,7 +21,7 @@ class ExternalAuth:
 
 
 @dataclass(frozen=True)
-class User:
+class Player:
     id: str
     epic_display_name: str = field(compare=False)
     external_auths: tuple[ExternalAuth, ...] = field(compare=False)
@@ -71,8 +71,8 @@ def is_account_id(value: str) -> bool:
     return re.fullmatch(r"[a-fA-F0-9]{32}", value) is not None
 
 
-def parse_user(data: UserResponse) -> User:
-    return User(
+def parse_user(data: UserResponse) -> Player:
+    return Player(
         id=data["id"],
         epic_display_name=data["display_name"],
         external_auths=tuple(
@@ -82,7 +82,7 @@ def parse_user(data: UserResponse) -> User:
     )
 
 
-def parse_search_result(result: UserSearchResult) -> User:
+def parse_search_result(result: UserSearchResult) -> Player:
     user = parse_user(result)
     matches = tuple(
         ExternalAuth(match["platform"], match["value"])
@@ -97,4 +97,6 @@ def parse_search_result(result: UserSearchResult) -> User:
         ),
         "",
     )
-    return User(user.id, epic_name, tuple(dict.fromkeys(user.external_auths + matches)))
+    return Player(
+        user.id, epic_name, tuple(dict.fromkeys(user.external_auths + matches))
+    )

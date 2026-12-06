@@ -12,8 +12,8 @@ from yarl import URL
 
 from .errors import Forbidden, FortniteAPIError, NotFound
 from .models import (
+    Player,
     RankedStats,
-    User,
     UserResponse,
     UserSearchPlatform,
     UserSearchResult,
@@ -70,7 +70,7 @@ class FortniteAPI:
                 raise Forbidden(error_id)
             raise FortniteAPIError(response.status, error_id)
 
-    async def fetch_user(self, query: str) -> User | None:
+    async def fetch_user(self, query: str) -> Player | None:
         if is_account_id(query):
             path = ("public", "users", query.lower())
         elif 3 <= len(query) <= 16:
@@ -81,8 +81,8 @@ class FortniteAPI:
             return parse_user(cast(UserResponse, await self._request("GET", *path)))
         return None
 
-    async def fetch_users(self, account_ids: Iterable[str]) -> list[User]:
-        users: list[User] = []
+    async def fetch_users(self, account_ids: Iterable[str]) -> list[Player]:
+        users: list[Player] = []
         ids = iter(dict.fromkeys(account_id.lower() for account_id in account_ids))
         while batch := list(islice(ids, 100)):
             data = await self._request(
@@ -96,7 +96,7 @@ class FortniteAPI:
 
     async def search_users(
         self, prefix: str, platform: UserSearchPlatform = UserSearchPlatform.EPIC
-    ) -> list[User]:
+    ) -> list[Player]:
         data = await self._request(
             "GET",
             "public",

@@ -2,7 +2,7 @@
 
 from .client import FortniteAPI
 from .errors import Forbidden, FortniteAPIError, NotFound
-from .models import ExternalAuth, RankedStats, User, UserSearchPlatform, is_account_id
+from .models import ExternalAuth, Player, RankedStats, UserSearchPlatform, is_account_id
 from .transformers import PlayerTransformer
 
 __all__ = [
@@ -11,9 +11,9 @@ __all__ = [
     "FortniteAPI",
     "FortniteAPIError",
     "NotFound",
+    "Player",
     "PlayerTransformer",
     "RankedStats",
-    "User",
     "UserSearchPlatform",
     "is_account_id",
 ]
