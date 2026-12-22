@@ -17,6 +17,10 @@ class Colour(discord.Colour):
         return cls.green()
 
     @classmethod
+    def mod(cls) -> Self:
+        return cls(0xFF470B)
+
+    @classmethod
     def deleted(cls) -> Self:
         return cls.dark_blue()
 
