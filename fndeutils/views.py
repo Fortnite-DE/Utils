@@ -6,7 +6,7 @@ import discord
 from redbot.core import commands
 from redbot.core.i18n import Translator
 
-from .colour import Colour
+from .color import Color
 
 if TYPE_CHECKING:
     from redbot.core.bot import Red
@@ -45,7 +45,7 @@ class BasicResponseView(BaseView):
         self,
         title: str,
         text: str,
-        colour: Colour | None = None,
+        color: Color | None = None,
         thumbnail: str | discord.File | discord.UnfurledMediaItem | None = None,
     ) -> None:
         super().__init__()
@@ -55,7 +55,7 @@ class BasicResponseView(BaseView):
                 child,
                 accessory=discord.ui.Thumbnail(thumbnail),
             )
-        self.add_item(discord.ui.Container(child, accent_colour=colour))
+        self.add_item(discord.ui.Container(child, accent_color=color))
 
 
 class InteractiveView(BaseView):
@@ -90,7 +90,7 @@ class InteractiveView(BaseView):
             view = BasicResponseView(
                 _("Unauthorized"),
                 _("You are not authorized to interact with this menu."),
-                colour=Colour.error(),
+                color=Color.error(),
             )
             await interaction.response.send_message(view=view, ephemeral=True)
             return False
@@ -259,7 +259,7 @@ class View(discord.ui.View):
 
     async def interaction_check(self, interaction: discord.Interaction[Red], /) -> bool:
         if self.owner_only and self.owner and interaction.user != self.owner:
-            embed = discord.Embed(colour=discord.Colour.dark_red())
+            embed = discord.Embed(color=discord.Color.dark_red())
             embed.description = _("You are not authorized to interact with this menu.")
             await interaction.response.send_message(embed=embed, ephemeral=True)
             return False
