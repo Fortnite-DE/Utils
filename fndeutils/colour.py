@@ -4,10 +4,10 @@ from typing import Self
 
 import discord
 
-__all__ = ["Colour"]
+__all__ = ["Color"]
 
 
-class Colour(discord.Colour):
+class Color(discord.Color):
     @classmethod
     def error(cls) -> Self:
         return cls.red()
