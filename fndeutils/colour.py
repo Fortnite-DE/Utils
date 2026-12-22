@@ -10,7 +10,7 @@ __all__ = ["Colour"]
 class Colour(discord.Colour):
     @classmethod
     def error(cls) -> Self:
-        return cls.dark_red()
+        return cls.red()
 
     @classmethod
     def success(cls) -> Self:
